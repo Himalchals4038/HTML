@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Script and Style Tags</title>
+    <!-- Style tag -->
+    <style>
+    .highlight{
+        background-color: yellow;
+        font-size: 1.2em;
+    }
+    </style>
+</head>
+<body>
+    <h1>Script and Style Tags</h1>
+    <p>
+    The <strong>&lt;style&gt;</strong> tag is used to define style information
+    (CSS) for a document. The <strong>&lt;script&gt;</strong> tag is used to
+    embed a client-side script (JavaScript).
+    </p>
+    <p class="highlight">This text is styled using the &lt;style&gt; tag.</p>
+    <button onclick="showMessage()">Click for Script Execution</button>
+
+    <!-- Script tag -->
+    <script>
+    function showMessage(){
+        alert("This alert is triggered by the <script> tag!");
+    }
+    </script>
+</body>
+</html>
