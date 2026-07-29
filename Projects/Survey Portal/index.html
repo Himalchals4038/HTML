@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Customer Feedback & Product Satisfaction Survey Portal">
+    <title>VoicePulse - Survey Portal</title>
+</head>
+<body bgcolor="#f3f4f6" text="#1f2937" link="#4f46e5" vlink="#3730a3" alink="#6366f1">
+
+    <!-- Header Banner -->
+    <table width="100%" bgcolor="#312e81" cellpadding="20" cellspacing="0">
+        <tr>
+            <td align="center">
+                <h1><font color="#ffffff" face="Segoe UI, Arial, sans-serif">📊 VoicePulse Survey Portal</font></h1>
+                <p><font color="#c7d2fe" size="4">We Value Your Feedback! Help Us Improve Our Services</font></p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Navigation Bar -->
+    <table width="80%" align="center" bgcolor="#ffffff" border="1" bordercolor="#e5e7eb" cellpadding="10" cellspacing="0">
+        <tr align="center">
+            <td><a href="#about"><b>About Survey</b></a></td>
+            <td><a href="#survey-form"><b>Take Survey</b></a></td>
+            <td><a href="#rewards"><b>Reward Perks</b></a></td>
+            <td><a href="#privacy"><b>Privacy Commitment</b></a></td>
+        </tr>
+    </table>
+
+    <br><hr width="80%"><br>
+
+    <!-- Main Container -->
+    <table width="80%" align="center" border="0" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+
+                <!-- About Survey -->
+                <h2 id="about"><font color="#312e81" face="Segoe UI, Arial, sans-serif">📋 Customer Experience Survey 2026</font></h2>
+                <p>Thank you for taking 3 minutes to share your thoughts. Your responses are vital in helping us enhance product quality and customer care.</p>
+
+                <br><hr><br>
+
+                <!-- Survey Form -->
+                <h2 id="survey-form"><font color="#312e81" face="Segoe UI, Arial, sans-serif">✍️ Survey Questionnaire</font></h2>
+
+                <form action="#" method="post">
+                    
+                    <!-- Section 1: Demographics -->
+                    <fieldset>
+                        <legend><b>Section 1: Respondent Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="30%"><label for="respondent-name">Your Name (Optional):</label></td>
+                                <td width="70%"><input type="text" id="respondent-name" name="respondentName" placeholder="e.g. Alex Johnson" size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="email">Email (For Reward Entry):</label></td>
+                                <td><input type="email" id="email" name="email" placeholder="alex@example.com" size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="age-group">Age Group *:</label></td>
+                                <td>
+                                    <select id="age-group" name="ageGroup" required>
+                                        <option value="">-- Select Age Bracket --</option>
+                                        <option value="under18">Under 18</option>
+                                        <option value="18-24">18 - 24 years</option>
+                                        <option value="25-34">25 - 34 years</option>
+                                        <option value="35-54">35 - 54 years</option>
+                                        <option value="55+">55+ years</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>User Category:</td>
+                                <td>
+                                    <input type="radio" id="new-user" name="userCategory" value="new" checked>
+                                    <label for="new-user">New Customer (< 6 months)</label><br>
+                                    <input type="radio" id="reg-user" name="userCategory" value="regular">
+                                    <label for="reg-user">Regular Customer (6-24 months)</label><br>
+                                    <input type="radio" id="loy-user" name="userCategory" value="loyal">
+                                    <label for="loy-user">Loyal Member (2+ years)</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Section 2: Ratings & Feedback Matrix -->
+                    <fieldset>
+                        <legend><b>Section 2: Service Ratings & Satisfaction</b></legend>
+                        <p>Rate your agreement with the following statements (1 = Poor, 5 = Excellent):</p>
+                        
+                        <table width="100%" border="1" bordercolor="#e5e7eb" cellpadding="8" cellspacing="0" bgcolor="#ffffff">
+                            <tr bgcolor="#f9fafb" align="center">
+                                <th align="left">Evaluation Criteria</th>
+                                <th width="10%">1 (Poor)</th>
+                                <th width="10%">2 (Fair)</th>
+                                <th width="10%">3 (Good)</th>
+                                <th width="10%">4 (Very Good)</th>
+                                <th width="10%">5 (Excellent)</th>
+                            </tr>
+                            <tr align="center">
+                                <td align="left">Ease of platform navigation</td>
+                                <td><input type="radio" name="rateNav" value="1"></td>
+                                <td><input type="radio" name="rateNav" value="2"></td>
+                                <td><input type="radio" name="rateNav" value="3"></td>
+                                <td><input type="radio" name="rateNav" value="4" checked></td>
+                                <td><input type="radio" name="rateNav" value="5"></td>
+                            </tr>
+                            <tr align="center">
+                                <td align="left">Product quality and performance</td>
+                                <td><input type="radio" name="rateQuality" value="1"></td>
+                                <td><input type="radio" name="rateQuality" value="2"></td>
+                                <td><input type="radio" name="rateQuality" value="3"></td>
+                                <td><input type="radio" name="rateQuality" value="4"></td>
+                                <td><input type="radio" name="rateQuality" value="5" checked></td>
+                            </tr>
+                            <tr align="center">
+                                <td align="left">Customer support responsiveness</td>
+                                <td><input type="radio" name="rateSupport" value="1"></td>
+                                <td><input type="radio" name="rateSupport" value="2"></td>
+                                <td><input type="radio" name="rateSupport" value="3" checked></td>
+                                <td><input type="radio" name="rateSupport" value="4"></td>
+                                <td><input type="radio" name="rateSupport" value="5"></td>
+                            </tr>
+                            <tr align="center">
+                                <td align="left">Overall value for money</td>
+                                <td><input type="radio" name="rateValue" value="1"></td>
+                                <td><input type="radio" name="rateValue" value="2"></td>
+                                <td><input type="radio" name="rateValue" value="3"></td>
+                                <td><input type="radio" name="rateValue" value="4" checked></td>
+                                <td><input type="radio" name="rateValue" value="5"></td>
+                            </tr>
+                        </table>
+
+                        <br>
+
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="35%"><label for="nps-range">How likely are you to recommend us? (0 to 10):</label></td>
+                                <td width="65%">
+                                    0 <input type="range" id="nps-range" name="npsScore" min="0" max="10" value="8"> 10
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Section 3: Feature Preferences -->
+                    <fieldset>
+                        <legend><b>Section 3: Feature & Usage Preferences</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td valign="top" width="30%">Which features do you use most?</td>
+                                <td width="70%">
+                                    <input type="checkbox" id="feat1" name="features" value="mobileApp" checked>
+                                    <label for="feat1">Mobile Application</label><br>
+                                    <input type="checkbox" id="feat2" name="features" value="webDashboard" checked>
+                                    <label for="feat2">Web Dashboard</label><br>
+                                    <input type="checkbox" id="feat3" name="features" value="emailAlerts">
+                                    <label for="feat3">Email Notifications & Reports</label><br>
+                                    <input type="checkbox" id="feat4" name="features" value="apiIntegration">
+                                    <label for="feat4">API Integrations</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="feedback-text">What can we do to improve?</label></td>
+                                <td>
+                                    <textarea id="feedback-text" name="feedbackText" rows="4" cols="38" placeholder="Share your suggestions, complaints, or feature requests..."></textarea>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Submit & Reset -->
+                    <table width="100%" cellpadding="6" cellspacing="0">
+                        <tr>
+                            <td align="center">
+                                <input type="submit" value="📩 Submit Survey" style="padding: 10px 24px; font-size: 16px;">
+                                &nbsp;&nbsp;
+                                <input type="reset" value="🔄 Clear Responses" style="padding: 10px 20px; font-size: 16px;">
+                            </td>
+                        </tr>
+                    </table>
+
+                </form>
+
+                <br><hr><br>
+
+                <!-- Rewards Section -->
+                <h2 id="rewards"><font color="#312e81" face="Segoe UI, Arial, sans-serif">🎁 Participant Rewards</font></h2>
+                <p>Upon completing this survey, you will be automatically entered into our monthly lucky draw:</p>
+                <ul>
+                    <li><b>Grand Prize:</b> 1x $100 Amazon Gift Card</li>
+                    <li><b>Runner Up:</b> 5x $20 Discount Vouchers</li>
+                    <li><b>All Participants:</b> 10% coupon code for your next order!</li>
+                </ul>
+
+                <br><hr><br>
+
+                <!-- Privacy Section -->
+                <h3 id="privacy"><font color="#312e81" face="Segoe UI, Arial, sans-serif">🔒 Privacy Guarantee</font></h3>
+                <p>Your responses are processed in accordance with strict privacy regulations. Individual answers remain completely confidential and aggregated for statistical analysis only.</p>
+
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <!-- Footer -->
+    <table width="100%" bgcolor="#312e81" cellpadding="15" cellspacing="0">
+        <tr>
+            <td align="center">
+                <font color="#ffffff" size="2">&copy; 2026 VoicePulse Analytics. HTML Only Survey Portal Project.</font>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Documentation Creator - Build, format, and preview API and technical documentation effortlessly.">
+  <title>Documentation Creator Pro</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      --accent-secondary: #06b6d4;
+      --accent-success: #10b981;
+      --accent-warning: #f59e0b;
+      --accent-danger: #ef4444;
+      --code-bg: #090d16;
+      --sidebar-width: 440px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Light Theme Variant Variables */
+    [data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+    }
+
+    /* Emerald Theme Variant Variables */
+    [data-theme="emerald"] {
+      --bg-main: #064e3b;
+      --bg-card: #047857;
+      --bg-card-hover: #059669;
+      --border-color: #065f46;
+      --text-main: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --accent-primary: #10b981;
+      --code-bg: #022c22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      height: 64px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, var(--text-muted));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-badge {
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-primary);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .btn-success {
+      background: var(--accent-success);
+      color: #fff;
+    }
+    .btn-success:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Container */
+    .app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar - Editor Form */
+    .editor-pane {
+      width: var(--sidebar-width);
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .editor-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-primary);
+      border-bottom-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .editor-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .form-control, .form-select {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .section-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .section-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remove-btn {
+      color: var(--accent-danger);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      transition: var(--transition);
+    }
+
+    .remove-btn:hover {
+      opacity: 1;
+    }
+
+    /* Dynamic Endpoints Builder */
+    .endpoint-item {
+      background: rgba(0, 0, 0, 0.2);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .method-badge-select {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Right Main Window - Interactive Documentation Preview */
+    .preview-pane {
+      flex: 1;
+      background: var(--bg-main);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doc-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .doc-hero {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 24px;
+    }
+
+    .doc-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .doc-version {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .doc-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .doc-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .doc-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-margin-top: 80px;
+    }
+
+    .doc-section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-section-content {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Endpoint Display Styling */
+    .endpoint-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .endpoint-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .method {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .method.get { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .method.post { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+    .method.put { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .method.delete { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .endpoint-path {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .endpoint-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+    .copy-btn:hover { color: #fff; }
+
+    pre {
+      padding: 14px;
+      overflow-x: auto;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* Table Component */
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    .param-table th, .param-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .param-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .param-name {
+      font-family: 'Fira Code', monospace;
+      color: var(--accent-secondary);
+      font-weight: 500;
+    }
+
+    .param-type {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-warning);
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-success);
+      color: var(--text-main);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-file-code"></i></div>
+      <div>
+        <span class="brand-title">DocuCraft</span>
+        <span class="brand-badge">HTML Pro</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <select id="themeSelect" class="form-select" style="width: auto; padding: 6px 12px;" onchange="changeTheme(this.value)">
+        <option value="dark">🌙 Dark Mode</option>
+        <option value="light">☀️ Light Clean</option>
+        <option value="emerald">🌲 Emerald</option>
+      </select>
+      <button class="btn btn-secondary" onclick="loadSampleData()"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
+      <button class="btn btn-secondary" onclick="copyMarkdown()"><i class="fa-brands fa-markdown"></i> Copy Markdown</button>
+      <button class="btn btn-primary" onclick="exportHTML()"><i class="fa-solid fa-download"></i> Export HTML</button>
+    </div>
+  </header>
+
+  <!-- Application Body Layout -->
+  <div class="app-body">
+    <!-- Left Configuration Sidebar -->
+    <aside class="editor-pane">
+      <div class="editor-tabs">
+        <button class="tab-btn active" onclick="switchTab('meta')"><i class="fa-solid fa-circle-info"></i> Project Meta</button>
+        <button class="tab-btn" onclick="switchTab('sections')"><i class="fa-solid fa-layer-group"></i> Sections</button>
+        <button class="tab-btn" onclick="switchTab('api')"><i class="fa-solid fa-plug"></i> API Endpoints</button>
+      </div>
+
+      <div class="editor-content">
+        <!-- TAB 1: Project Metadata -->
+        <div id="tab-meta" class="tab-pane">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label">Project Title</label>
+            <input type="text" id="inputTitle" class="form-control" value="PayPulse Payment API" oninput="renderDoc()">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label">Version</label>
+            <input type="text" id="inputVersion" class="form-control" value="v2.4.0-release" oninput="renderDoc()">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label">Author / Organization</label>
+            <input type="text" id="inputAuthor" class="form-control" value="PayPulse Developer Team" oninput="renderDoc()">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label">Base Server URL</label>
+            <input type="text" id="inputBaseUrl" class="form-control" value="https://api.paypulse.io/v2" oninput="renderDoc()">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Overview / Introduction</label>
+            <textarea id="inputOverview" class="form-control" rows="4" oninput="renderDoc()">Welcome to the PayPulse REST API documentation. PayPulse offers seamless multi-currency payment processing, subscription automation, and instant payouts for global SaaS platforms.</textarea>
+          </div>
+        </div>
+
+        <!-- TAB 2: Dynamic Custom Sections -->
+        <div id="tab-sections" class="tab-pane" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <span class="form-label">Custom Content Blocks</span>
+            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="addCustomSection()"><i class="fa-solid fa-plus"></i> Add Section</button>
+          </div>
+          <div id="sectionsContainer" style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- Rendered Section Cards -->
+          </div>
+        </div>
+
+        <!-- TAB 3: API Endpoints Builder -->
+        <div id="tab-api" class="tab-pane" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <span class="form-label">Configured Endpoints</span>
+            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="addEndpoint()"><i class="fa-solid fa-plus"></i> Add Endpoint</button>
+          </div>
+          <div id="endpointsContainer" style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- Rendered Endpoint Cards -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Live Rendered Documentation Preview -->
+    <main class="preview-pane">
+      <div class="doc-wrapper">
+        <!-- Hero Header -->
+        <div class="doc-hero">
+          <div class="doc-hero-meta">
+            <span class="doc-version" id="viewVersion">v2.4.0-release</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-regular fa-user"></i> <span id="viewAuthor">PayPulse Developer Team</span></span>
+          </div>
+          <h1 class="doc-title" id="viewTitle">PayPulse Payment API</h1>
+          <p class="doc-desc" id="viewOverview">Welcome to the PayPulse REST API documentation. PayPulse offers seamless multi-currency payment processing, subscription automation, and instant payouts for global SaaS platforms.</p>
+        </div>
+
+        <!-- Server Box -->
+        <div class="code-box">
+          <div class="code-header">
+            <span><i class="fa-solid fa-server"></i> BASE ENDPOINT URL</span>
+            <button class="copy-btn" onclick="copyText('viewBaseUrl')"><i class="fa-regular fa-copy"></i> Copy</button>
+          </div>
+          <pre id="viewBaseUrl">https://api.paypulse.io/v2</pre>
+        </div>
+
+        <!-- Dynamic Sections Render Target -->
+        <div id="viewSectionsTarget" style="display: flex; flex-direction: column; gap: 32px;"></div>
+
+        <!-- Dynamic API Endpoints Render Target -->
+        <div id="viewEndpointsTarget" style="display: flex; flex-direction: column; gap: 24px;"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check" style="color: var(--accent-success);"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <script>
+    // Initial State Data
+    let state = {
+      sections: [
+        { id: 'sec-1', title: 'Authentication & Security', content: 'All API requests must contain a valid Bearer token passed in the HTTP Authorization header. You can obtain API keys from your PayPulse Merchant Dashboard.' },
+        { id: 'sec-2', title: 'Rate Limits', content: 'Standard accounts are limited to 1,000 requests per minute. Exceeding this limit will return a HTTP status code 429 (Too Many Requests).' }
+      ],
+      endpoints: [
+        {
+          id: 'ep-1',
+          method: 'POST',
+          path: '/charges/create',
+          summary: 'Create Payment Charge',
+          desc: 'Initiates a payment charge for a customer using credit card or digital wallet.',
+          params: [
+            { name: 'amount', type: 'integer', desc: 'Amount in cents (e.g. 2500 for $25.00)' },
+            { name: 'currency', type: 'string', desc: 'Three-letter ISO currency code (usd, eur, gbp)' },
+            { name: 'customer_id', type: 'string', desc: 'Unique identifier of customer' }
+          ],
+          response: '{\n  "id": "ch_3M0098xY",\n  "status": "succeeded",\n  "amount": 2500,\n  "currency": "usd",\n  "created_at": 1753800000\n}'
+        },
+        {
+          id: 'ep-2',
+          method: 'GET',
+          path: '/customers/{id}',
+          summary: 'Retrieve Customer Profile',
+          desc: 'Fetches detailed information for an existing customer account.',
+          params: [
+            { name: 'id', type: 'string', desc: 'Customer unique identifier (cust_xxx)' }
+          ],
+          response: '{\n  "id": "cust_9921",\n  "name": "Sarah Connor",\n  "email": "sarah@cyberdyne.io",\n  "balance": 0\n}'
+        }
+      ]
+    };
+
+    // Render Function
+    function renderDoc() {
+      document.getElementById('viewTitle').textContent = document.getElementById('inputTitle').value || 'Untitled Documentation';
+      document.getElementById('viewVersion').textContent = document.getElementById('inputVersion').value || 'v1.0.0';
+      document.getElementById('viewAuthor').textContent = document.getElementById('inputAuthor').value || 'Author';
+      document.getElementById('viewBaseUrl').textContent = document.getElementById('inputBaseUrl').value || 'https://api.example.com';
+      document.getElementById('viewOverview').textContent = document.getElementById('inputOverview').value || '';
+
+      // Render Sections
+      const secTarget = document.getElementById('viewSectionsTarget');
+      secTarget.innerHTML = state.sections.map(sec => `
+        <div class="doc-section">
+          <h2 class="doc-section-title"><i class="fa-solid fa-bookmark" style="color: var(--accent-primary); font-size: 1rem;"></i> ${escapeHtml(sec.title)}</h2>
+          <p class="doc-section-content">${escapeHtml(sec.content).replace(/\n/g, '<br>')}</p>
+        </div>
+      `).join('');
+
+      // Render Endpoints
+      const epTarget = document.getElementById('viewEndpointsTarget');
+      epTarget.innerHTML = `
+        <h2 class="doc-section-title"><i class="fa-solid fa-code" style="color: var(--accent-secondary); font-size: 1rem;"></i> API Endpoints</h2>
+        ${state.endpoints.map(ep => `
+          <div class="endpoint-block">
+            <div class="endpoint-header">
+              <span class="method ${ep.method.toLowerCase()}">${ep.method}</span>
+              <span class="endpoint-path">${escapeHtml(ep.path)}</span>
+            </div>
+            <div class="endpoint-body">
+              <div style="font-weight: 600; font-size: 1.05rem;">${escapeHtml(ep.summary)}</div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">${escapeHtml(ep.desc)}</p>
+              
+              ${ep.params && ep.params.length ? `
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">PARAMETERS</div>
+                  <table class="param-table">
+                    <thead>
+                      <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+                    </thead>
+                    <tbody>
+                      ${ep.params.map(p => `
+                        <tr>
+                          <td class="param-name">${escapeHtml(p.name)}</td>
+                          <td class="param-type">${escapeHtml(p.type)}</td>
+                          <td>${escapeHtml(p.desc)}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ''}
+
+              <div>
+                <div class="code-box">
+                  <div class="code-header">
+                    <span>SAMPLE RESPONSE (200 OK)</span>
+                    <button class="copy-btn" onclick="copySnippet('${ep.id}')"><i class="fa-regular fa-copy"></i> Copy JSON</button>
+                  </div>
+                  <pre id="code-${ep.id}">${escapeHtml(ep.response)}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // Tab Switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.style.display = 'none');
+      
+      event.currentTarget.classList.add('active');
+      document.getElementById(`tab-${tabName}`).style.display = 'block';
+    }
+
+    // Dynamic Section Management
+    function renderSectionInputs() {
+      const container = document.getElementById('sectionsContainer');
+      container.innerHTML = state.sections.map((sec, idx) => `
+        <div class="section-card">
+          <div class="section-card-header">
+            <span class="section-card-title"><i class="fa-solid fa-heading"></i> Section #${idx + 1}</span>
+            <button class="remove-btn" onclick="removeSection(${idx})"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+          <input type="text" class="form-control" value="${escapeHtml(sec.title)}" placeholder="Section Title" oninput="updateSection(${idx}, 'title', this.value)">
+          <textarea class="form-control" rows="3" placeholder="Section Description" oninput="updateSection(${idx}, 'content', this.value)">${escapeHtml(sec.content)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function addCustomSection() {
+      state.sections.push({ id: `sec-${Date.now()}`, title: 'New Custom Section', content: 'Enter your section contents here.' });
+      renderSectionInputs();
+      renderDoc();
+      showToast('New section added!');
+    }
+
+    function updateSection(idx, field, value) {
+      state.sections[idx][field] = value;
+      renderDoc();
+    }
+
+    function removeSection(idx) {
+      state.sections.splice(idx, 1);
+      renderSectionInputs();
+      renderDoc();
+      showToast('Section removed.');
+    }
+
+    // Dynamic Endpoint Management
+    function renderEndpointInputs() {
+      const container = document.getElementById('endpointsContainer');
+      container.innerHTML = state.endpoints.map((ep, idx) => `
+        <div class="section-card">
+          <div class="section-card-header">
+            <span class="section-card-title"><i class="fa-solid fa-network-wired"></i> Endpoint #${idx + 1}</span>
+            <button class="remove-btn" onclick="removeEndpoint(${idx})"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <select class="form-select" style="width: 100px;" onchange="updateEndpoint(${idx}, 'method', this.value)">
+              <option value="GET" ${ep.method === 'GET' ? 'selected' : ''}>GET</option>
+              <option value="POST" ${ep.method === 'POST' ? 'selected' : ''}>POST</option>
+              <option value="PUT" ${ep.method === 'PUT' ? 'selected' : ''}>PUT</option>
+              <option value="DELETE" ${ep.method === 'DELETE' ? 'selected' : ''}>DELETE</option>
+            </select>
+            <input type="text" class="form-control" value="${escapeHtml(ep.path)}" placeholder="/v1/resource" oninput="updateEndpoint(${idx}, 'path', this.value)">
+          </div>
+          <input type="text" class="form-control" value="${escapeHtml(ep.summary)}" placeholder="Summary title" oninput="updateEndpoint(${idx}, 'summary', this.value)">
+          <textarea class="form-control" rows="2" placeholder="Description" oninput="updateEndpoint(${idx}, 'desc', this.value)">${escapeHtml(ep.desc)}</textarea>
+          <textarea class="form-control" rows="3" placeholder="JSON Response Example" oninput="updateEndpoint(${idx}, 'response', this.value)">${escapeHtml(ep.response)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function addEndpoint() {
+      state.endpoints.push({
+        id: `ep-${Date.now()}`,
+        method: 'GET',
+        path: '/new-endpoint',
+        summary: 'New API Endpoint',
+        desc: 'Endpoint description and payload information.',
+        params: [],
+        response: '{\n  "status": "success"\n}'
+      });
+      renderEndpointInputs();
+      renderDoc();
+      showToast('New endpoint added!');
+    }
+
+    function updateEndpoint(idx, field, value) {
+      state.endpoints[idx][field] = value;
+      renderDoc();
+    }
+
+    function removeEndpoint(idx) {
+      state.endpoints.splice(idx, 1);
+      renderEndpointInputs();
+      renderDoc();
+      showToast('Endpoint removed.');
+    }
+
+    // Utility Functions
+    function changeTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      showToast(`Switched to ${themeName} theme.`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard!');
+    }
+
+    function copySnippet(epId) {
+      const ep = state.endpoints.find(e => e.id === epId);
+      if (ep) {
+        navigator.clipboard.writeText(ep.response);
+        showToast('JSON response copied!');
+      }
+    }
+
+    function copyMarkdown() {
+      let md = `# ${document.getElementById('inputTitle').value}\n\n`;
+      md += `**Version:** ${document.getElementById('inputVersion').value}  \n`;
+      md += `**Author:** ${document.getElementById('inputAuthor').value}  \n`;
+      md += `**Base URL:** \`${document.getElementById('inputBaseUrl').value}\`  \n\n`;
+      md += `## Overview\n${document.getElementById('inputOverview').value}\n\n`;
+
+      state.sections.forEach(sec => {
+        md += `## ${sec.title}\n${sec.content}\n\n`;
+      });
+
+      md += `## API Endpoints\n`;
+      state.endpoints.forEach(ep => {
+        md += `### \`${ep.method}\` ${ep.path}\n`;
+        md += `**${ep.summary}**\n\n${ep.desc}\n\n`;
+        md += `\`\`\`json\n${ep.response}\n\`\`\`\n\n`;
+      });
+
+      navigator.clipboard.writeText(md);
+      showToast('Markdown documentation copied to clipboard!');
+    }
+
+    function exportHTML() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${document.getElementById('inputTitle').value.toLowerCase().replace(/\s+/g, '-')}-docs.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported complete standalone HTML file!');
+    }
+
+    function loadSampleData() {
+      document.getElementById('inputTitle').value = 'CloudScale AI Engine API';
+      document.getElementById('inputVersion').value = 'v3.1.0';
+      document.getElementById('inputAuthor').value = 'CloudScale Dev Rel Team';
+      document.getElementById('inputBaseUrl').value = 'https://api.cloudscale.ai/v3';
+      document.getElementById('inputOverview').value = 'High-throughput real-time AI inference and model fine-tuning API.';
+      renderSectionInputs();
+      renderEndpointInputs();
+      renderDoc();
+      showToast('Sample dataset loaded!');
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSectionInputs();
+      renderEndpointInputs();
+      renderDoc();
+    });
+  </script>
+</body>
+</html>

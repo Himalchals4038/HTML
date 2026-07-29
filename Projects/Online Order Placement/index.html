@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online Order Placement - Fresh & Delicious Food Delivery">
+    <title>Gourmet Express - Online Order Placement</title>
+</head>
+<body bgcolor="#f9f9f9" text="#333333" link="#d9534f" vlink="#8b0000" alink="#ff6b6b">
+
+    <!-- Header Section -->
+    <table width="100%" bgcolor="#2c3e50" cellpadding="20" cellspacing="0">
+        <tr>
+            <td align="center">
+                <h1><font color="#ffffff" face="Segoe UI, Arial, sans-serif">🍔 Gourmet Express</font></h1>
+                <p><font color="#ecf0f1" size="4">Fast, Fresh & Delicious Food Delivered to Your Doorstep!</font></p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Main Container Table -->
+    <table width="80%" align="center" border="0" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+                <!-- Navigation / Jump Links -->
+                <table width="100%" bgcolor="#ffffff" border="1" bordercolor="#e0e0e0" cellpadding="10" cellspacing="0">
+                    <tr align="center">
+                        <td><a href="#menu"><b>View Menu</b></a></td>
+                        <td><a href="#order-form"><b>Place Order</b></a></td>
+                        <td><a href="#payment"><b>Payment Options</b></a></td>
+                        <td><a href="#contact"><b>Customer Support</b></a></td>
+                    </tr>
+                </table>
+
+                <br><hr><br>
+
+                <!-- Menu Section -->
+                <h2 id="menu"><font color="#2c3e50" face="Segoe UI, Arial, sans-serif">📋 Our Popular Menu</font></h2>
+                <p>Select your favorite dishes and build your order below!</p>
+
+                <table width="100%" border="1" bordercolor="#cccccc" cellpadding="12" cellspacing="0" bgcolor="#ffffff">
+                    <thead bgcolor="#34495e">
+                        <tr>
+                            <th><font color="#ffffff">Category</font></th>
+                            <th><font color="#ffffff">Item Name</font></th>
+                            <th><font color="#ffffff">Description</font></th>
+                            <th><font color="#ffffff">Price</font></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td align="center" rowspan="2"><b>Main Course</b></td>
+                            <td>Classic Cheeseburger</td>
+                            <td>Juicy beef patty with cheddar cheese, lettuce, tomato & secret sauce.</td>
+                            <td align="right">$9.99</td>
+                        </tr>
+                        <tr>
+                            <td>Margherita Pizza (12")</td>
+                            <td>Fresh mozzarella, tomatoes, basil, and olive oil on crisp crust.</td>
+                            <td align="right">$12.49</td>
+                        </tr>
+                        <tr>
+                            <td align="center" rowspan="2"><b>Sides & Snacks</b></td>
+                            <td>Crispy French Fries</td>
+                            <td>Golden seasoned fries served with garlic mayo dipping sauce.</td>
+                            <td align="right">$4.50</td>
+                        </tr>
+                        <tr>
+                            <td>Loaded Chicken Wings (6 pcs)</td>
+                            <td>Tossed in spicy BBQ sauce and served with ranch dressing.</td>
+                            <td align="right">$7.99</td>
+                        </tr>
+                        <tr>
+                            <td align="center" rowspan="2"><b>Drinks & Desserts</b></td>
+                            <td>Iced Green Tea (500ml)</td>
+                            <td>Refreshing brewed green tea infused with lemon and mint.</td>
+                            <td align="right">$2.99</td>
+                        </tr>
+                        <tr>
+                            <td>Chocolate Lava Cake</td>
+                            <td>Warm chocolate cake with a molten chocolate center.</td>
+                            <td align="right">$5.99</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <br><hr><br>
+
+                <!-- Order Form Section -->
+                <h2 id="order-form"><font color="#2c3e50" face="Segoe UI, Arial, sans-serif">🛒 Online Order Form</font></h2>
+                
+                <form action="#" method="post">
+                    <!-- Customer Information Fieldset -->
+                    <fieldset>
+                        <legend><b>1. Customer Information</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="25%"><label for="fullname">Full Name *:</label></td>
+                                <td width="75%"><input type="text" id="fullname" name="fullname" placeholder="e.g. John Doe" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="email">Email Address *:</label></td>
+                                <td><input type="email" id="email" name="email" placeholder="e.g. john@example.com" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="phone">Phone Number *:</label></td>
+                                <td><input type="tel" id="phone" name="phone" placeholder="e.g. +1 555-0199" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="address">Delivery Address *:</label></td>
+                                <td><textarea id="address" name="address" rows="3" cols="42" placeholder="Enter street address, apartment/suite number, city, and ZIP code" required></textarea></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Item Selection Fieldset -->
+                    <fieldset>
+                        <legend><b>2. Select Your Items</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="35%"><b>Choose Items:</b></td>
+                                <td width="65%"><b>Quantity:</b></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item1" name="items" value="Cheeseburger">
+                                    <label for="item1">Classic Cheeseburger ($9.99)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty1" name="qty1" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item2" name="items" value="Pizza">
+                                    <label for="item2">Margherita Pizza ($12.49)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty2" name="qty2" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item3" name="items" value="Fries">
+                                    <label for="item3">Crispy French Fries ($4.50)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty3" name="qty3" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item4" name="items" value="Wings">
+                                    <label for="item4">Loaded Chicken Wings ($7.99)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty4" name="qty4" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item5" name="items" value="GreenTea">
+                                    <label for="item5">Iced Green Tea ($2.99)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty5" name="qty5" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="item6" name="items" value="LavaCake">
+                                    <label for="item6">Chocolate Lava Cake ($5.99)</label>
+                                </td>
+                                <td>
+                                    <input type="number" id="qty6" name="qty6" min="1" max="10" value="1">
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Order Preferences Fieldset -->
+                    <fieldset>
+                        <legend><b>3. Delivery & Preferences</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="25%"><label for="delivery-time">Preferred Delivery Time:</label></td>
+                                <td width="75%">
+                                    <select id="delivery-time" name="deliveryTime">
+                                        <option value="asap">ASAP (30 - 45 mins)</option>
+                                        <option value="1hour">In 1 Hour</option>
+                                        <option value="evening">This Evening (6:00 PM - 8:00 PM)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Delivery Option:</td>
+                                <td>
+                                    <input type="radio" id="contactless" name="deliveryType" value="contactless" checked>
+                                    <label for="contactless">Contactless Delivery (Leave at doorstep)</label><br>
+                                    <input type="radio" id="handover" name="deliveryType" value="handover">
+                                    <label for="handover">Direct Handover</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="notes">Special Instructions:</label></td>
+                                <td>
+                                    <textarea id="notes" name="notes" rows="2" cols="42" placeholder="e.g. Extra ketchup, gate code #1234, no onions"></textarea>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Payment Method Fieldset -->
+                    <fieldset id="payment">
+                        <legend><b>4. Payment Method</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td>
+                                    <input type="radio" id="cod" name="paymentMethod" value="cod" checked>
+                                    <label for="cod">Cash on Delivery</label>&nbsp;&nbsp;&nbsp;
+                                    <input type="radio" id="card" name="paymentMethod" value="card">
+                                    <label for="card">Credit / Debit Card</label>&nbsp;&nbsp;&nbsp;
+                                    <input type="radio" id="upi" name="paymentMethod" value="upi">
+                                    <label for="upi">UPI / Online Wallet</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <label for="terms">I agree to the <a href="#">Terms & Conditions</a> and privacy policy.</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Action Buttons -->
+                    <table width="100%" cellpadding="6" cellspacing="0">
+                        <tr>
+                            <td align="center">
+                                <input type="submit" value="🚀 Place Order Now" style="padding: 10px 20px; font-size: 16px;">
+                                &nbsp;&nbsp;
+                                <input type="reset" value="🔄 Reset Form" style="padding: 10px 20px; font-size: 16px;">
+                            </td>
+                        </tr>
+                    </table>
+
+                </form>
+
+                <br><hr><br>
+
+                <!-- Footer Section -->
+                <h3 id="contact"><font color="#2c3e50" face="Segoe UI, Arial, sans-serif">📞 Customer Support & Hours</font></h3>
+                <p>Have questions about your order? Reach out to us anytime!</p>
+                <ul>
+                    <li><b>Phone Support:</b> 1-800-555-FOOD</li>
+                    <li><b>Email Support:</b> support@gourmetexpress.com</li>
+                    <li><b>Operating Hours:</b> Monday - Sunday: 10:00 AM - 11:00 PM</li>
+                </ul>
+
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <table width="100%" bgcolor="#2c3e50" cellpadding="15" cellspacing="0">
+        <tr>
+            <td align="center">
+                <font color="#ffffff" size="2">&copy; 2026 Gourmet Express - All Rights Reserved. HTML Only Demo Project.</font>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive Analytics and Data Dashboard UI displaying key business metrics, financial performance, and user activity.">
+    <title>Data Analytics Dashboard</title>
+</head>
+<body bgcolor="#0f172a" text="#f8fafc" link="#38bdf8" vlink="#818cf8" alink="#f43f5e">
+
+    <!-- Header Section -->
+    <header>
+        <table width="100%" cellpadding="15" cellspacing="0" border="0" bgcolor="#1e293b">
+            <tr>
+                <td width="30%">
+                    <h1><font color="#38bdf8">⚡ DataPulse</font> Analytics</h1>
+                </td>
+                <td width="40%" align="center">
+                    <form action="#" method="get">
+                        <input type="text" placeholder="Search analytics, reports, metrics..." size="40">
+                        <button type="submit">Search</button>
+                    </form>
+                </td>
+                <td width="30%" align="right">
+                    <font size="3">
+                        <b>Welcome, Alex Morgan</b> | 
+                        <a href="#notifications"><font color="#38bdf8">Notifications (3)</font></a> | 
+                        <a href="#settings"><font color="#38bdf8">Settings</font></a>
+                    </font>
+                </td>
+            </tr>
+        </table>
+    </header>
+
+    <hr size="2" color="#334155" width="100%">
+
+    <!-- Main Container Table -->
+    <table width="100%" cellpadding="15" cellspacing="0" border="0">
+        <tr valign="top">
+            
+            <!-- Sidebar Navigation -->
+            <td width="18%" bgcolor="#1e293b">
+                <nav>
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="#overview">📊 Overview & KPI</a></li>
+                        <li><a href="#sales">📈 Sales Performance</a></li>
+                        <li><a href="#traffic">🌐 Traffic & Audience</a></li>
+                        <li><a href="#revenue">💰 Revenue Breakdowns</a></li>
+                        <li><a href="#users">👥 User Directory</a></li>
+                        <li><a href="#reports">📑 Custom Reports</a></li>
+                        <li><a href="#settings">⚙️ Dashboard Settings</a></li>
+                    </ul>
+                    <hr color="#334155">
+                    <h3>Quick Filters</h3>
+                    <form>
+                        <p>
+                            <label><b>Timeframe:</b></label><br>
+                            <select name="timeframe">
+                                <option value="7d">Last 7 Days</option>
+                                <option value="30d" selected>Last 30 Days</option>
+                                <option value="90d">Last 90 Days</option>
+                                <option value="year">Year to Date</option>
+                            </select>
+                        </p>
+                        <p>
+                            <label><b>Region:</b></label><br>
+                            <input type="checkbox" id="na" checked><label for="na"> North America</label><br>
+                            <input type="checkbox" id="eu" checked><label for="eu"> Europe</label><br>
+                            <input type="checkbox" id="apac"><label for="apac"> Asia Pacific</label>
+                        </p>
+                        <button type="submit">Apply Filter</button>
+                    </form>
+                </nav>
+            </td>
+
+            <!-- Main Content Area -->
+            <td width="82%">
+                
+                <!-- KPI Metric Cards Section -->
+                <section id="overview">
+                    <h2>Executive Summary & Key Performance Indicators</h2>
+                    
+                    <table width="100%" cellpadding="10" cellspacing="10" border="0">
+                        <tr align="center">
+                            <!-- Card 1 -->
+                            <td bgcolor="#1e293b" width="25%">
+                                <h3>Total Revenue</h3>
+                                <h2><font color="#4ade80">$128,450.00</font></h2>
+                                <p><font color="#4ade80">▲ +12.4%</font> vs last month</p>
+                            </td>
+                            <!-- Card 2 -->
+                            <td bgcolor="#1e293b" width="25%">
+                                <h3>Active Subscriptions</h3>
+                                <h2><font color="#38bdf8">14,290</font></h2>
+                                <p><font color="#4ade80">▲ +5.2%</font> new users</p>
+                            </td>
+                            <!-- Card 3 -->
+                            <td bgcolor="#1e293b" width="25%">
+                                <h3>Conversion Rate</h3>
+                                <h2><font color="#facc15">3.84%</font></h2>
+                                <p><font color="#f87171">▼ -0.4%</font> drop rate</p>
+                            </td>
+                            <!-- Card 4 -->
+                            <td bgcolor="#1e293b" width="25%">
+                                <h3>Avg. Session Time</h3>
+                                <h2><font color="#c084fc">4m 32s</font></h2>
+                                <p><font color="#4ade80">▲ +18s</font> engagement</p>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+
+                <br><hr color="#334155"><br>
+
+                <!-- Data Visualizations Section (Using Pure HTML & SVG/HTML Graphics) -->
+                <section id="sales">
+                    <h2>Sales & Revenue Trends</h2>
+                    <table width="100%" cellpadding="10" cellspacing="0" border="0">
+                        <tr valign="top">
+                            <!-- SVG Bar Chart -->
+                            <td width="60%" bgcolor="#1e293b">
+                                <h3>Monthly Revenue Overview (2026)</h3>
+                                <svg width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Grid lines -->
+                                    <line x1="40" y1="20" x2="550" y2="20" stroke="#334155" stroke-dasharray="4"/>
+                                    <line x1="40" y1="70" x2="550" y2="70" stroke="#334155" stroke-dasharray="4"/>
+                                    <line x1="40" y1="120" x2="550" y2="120" stroke="#334155" stroke-dasharray="4"/>
+                                    <line x1="40" y1="170" x2="550" y2="170" stroke="#334155"/>
+
+                                    <!-- Y-Axis Labels -->
+                                    <text x="5" y="25" fill="#94a3b8" font-size="12">$50k</text>
+                                    <text x="5" y="75" fill="#94a3b8" font-size="12">$30k</text>
+                                    <text x="5" y="125" fill="#94a3b8" font-size="12">$10k</text>
+                                    <text x="20" y="175" fill="#94a3b8" font-size="12">$0</text>
+
+                                    <!-- Bars -->
+                                    <!-- Jan -->
+                                    <rect x="60" y="80" width="40" height="90" fill="#38bdf8" />
+                                    <text x="68" y="190" fill="#94a3b8" font-size="12">Jan</text>
+                                    
+                                    <!-- Feb -->
+                                    <rect x="130" y="60" width="40" height="110" fill="#38bdf8" />
+                                    <text x="138" y="190" fill="#94a3b8" font-size="12">Feb</text>
+
+                                    <!-- Mar -->
+                                    <rect x="200" y="40" width="40" height="130" fill="#38bdf8" />
+                                    <text x="208" y="190" fill="#94a3b8" font-size="12">Mar</text>
+
+                                    <!-- Apr -->
+                                    <rect x="270" y="90" width="40" height="80" fill="#38bdf8" />
+                                    <text x="278" y="190" fill="#94a3b8" font-size="12">Apr</text>
+
+                                    <!-- May -->
+                                    <rect x="340" y="30" width="40" height="140" fill="#38bdf8" />
+                                    <text x="348" y="190" fill="#94a3b8" font-size="12">May</text>
+
+                                    <!-- Jun -->
+                                    <rect x="410" y="45" width="40" height="125" fill="#818cf8" />
+                                    <text x="418" y="190" fill="#94a3b8" font-size="12">Jun</text>
+
+                                    <!-- Jul -->
+                                    <rect x="480" y="25" width="40" height="145" fill="#4ade80" />
+                                    <text x="488" y="190" fill="#94a3b8" font-size="12">Jul</text>
+                                </svg>
+                            </td>
+
+                            <td width="2%">&nbsp;</td>
+
+                            <!-- HTML Meter / Progress Breakdown -->
+                            <td width="38%" bgcolor="#1e293b">
+                                <h3>Revenue Goals & Channels</h3>
+                                <p><b>Direct Sales Goal ($150,000)</b></p>
+                                <progress value="128450" max="150000" style="width: 100%; height: 20px;"></progress>
+                                <small>85.6% achieved ($128,450 / $150,000)</small>
+
+                                <br><br>
+                                <p><b>Traffic Sources Target</b></p>
+                                <label>Organic Search (45%)</label>
+                                <meter value="0.45" min="0" max="1.0" style="width: 100%;"></meter>
+
+                                <label>Direct & Referral (35%)</label>
+                                <meter value="0.35" min="0" max="1.0" style="width: 100%;"></meter>
+
+                                <label>Social Media Marketing (20%)</label>
+                                <meter value="0.20" min="0" max="1.0" style="width: 100%;"></meter>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+
+                <br><hr color="#334155"><br>
+
+                <!-- Detailed Table Data Section -->
+                <section id="users">
+                    <h2>Recent Customer Transactions</h2>
+                    <table width="100%" border="1" cellpadding="10" cellspacing="0" bordercolor="#334155">
+                        <thead>
+                            <tr bgcolor="#334155" align="left">
+                                <th>Transaction ID</th>
+                                <th>Customer Name</th>
+                                <th>Plan Tier</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>#TRX-9481</code></td>
+                                <td>Sarah Jenkins</td>
+                                <td>Enterprise Pro</td>
+                                <td>2026-07-29</td>
+                                <td>$499.00</td>
+                                <td><font color="#4ade80">● Completed</font></td>
+                                <td><a href="#details"><font color="#38bdf8">View</font></a></td>
+                            </tr>
+                            <tr>
+                                <td><code>#TRX-9480</code></td>
+                                <td>TechCorp Solutions</td>
+                                <td>Custom Tier</td>
+                                <td>2026-07-28</td>
+                                <td>$1,250.00</td>
+                                <td><font color="#4ade80">● Completed</font></td>
+                                <td><a href="#details"><font color="#38bdf8">View</font></a></td>
+                            </tr>
+                            <tr>
+                                <td><code>#TRX-9479</code></td>
+                                <td>Michael Chang</td>
+                                <td>Starter Plan</td>
+                                <td>2026-07-28</td>
+                                <td>$49.00</td>
+                                <td><font color="#facc15">● Pending</font></td>
+                                <td><a href="#details"><font color="#38bdf8">View</font></a></td>
+                            </tr>
+                            <tr>
+                                <td><code>#TRX-9478</code></td>
+                                <td>Elena Rostova</td>
+                                <td>Professional</td>
+                                <td>2026-07-27</td>
+                                <td>$149.00</td>
+                                <td><font color="#4ade80">● Completed</font></td>
+                                <td><a href="#details"><font color="#38bdf8">View</font></a></td>
+                            </tr>
+                            <tr>
+                                <td><code>#TRX-9477</code></td>
+                                <td>Global Logistics Inc.</td>
+                                <td>Enterprise Pro</td>
+                                <td>2026-07-26</td>
+                                <td>$499.00</td>
+                                <td><font color="#f87171">● Failed</font></td>
+                                <td><a href="#retry"><font color="#f87171">Retry</font></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <br><hr color="#334155"><br>
+
+                <!-- Reports Generator Form Section -->
+                <section id="reports">
+                    <h2>Generate Custom Report</h2>
+                    <fieldset style="border: 1px solid #334155; padding: 15px;">
+                        <legend><b>Report Parameters</b></legend>
+                        <form action="#" method="post">
+                            <table width="100%" cellpadding="8" cellspacing="0" border="0">
+                                <tr>
+                                    <td width="20%"><label for="report-type">Report Type:</label></td>
+                                    <td width="80%">
+                                        <select id="report-type" name="report_type">
+                                            <option value="financial">Financial Revenue & Tax Report</option>
+                                            <option value="user_growth">User Acquisition & Churn</option>
+                                            <option value="performance">Server Performance & Latency</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><label for="date-start">Date Range:</label></td>
+                                    <td>
+                                        From: <input type="date" id="date-start" name="start_date"> 
+                                        To: <input type="date" id="date-end" name="end_date">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Format:</td>
+                                    <td>
+                                        <input type="radio" id="pdf" name="format" value="pdf" checked>
+                                        <label for="pdf">PDF Document</label>&nbsp;&nbsp;
+                                        <input type="radio" id="csv" name="format" value="csv">
+                                        <label for="csv">CSV Spreadsheet</label>&nbsp;&nbsp;
+                                        <input type="radio" id="json" name="format" value="json">
+                                        <label for="json">JSON Raw Export</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Options:</td>
+                                    <td>
+                                        <input type="checkbox" id="charts" name="include_charts" checked>
+                                        <label for="charts">Include Visual Charts</label>&nbsp;&nbsp;
+                                        <input type="checkbox" id="anonymize" name="anonymize">
+                                        <label for="anonymize">Anonymize Customer PII</label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>&nbsp;</td>
+                                    <td>
+                                        <button type="submit">📥 Export Report</button>&nbsp;
+                                        <button type="reset">Reset Form</button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </form>
+                    </fieldset>
+                </section>
+            </td>
+        </tr>
+    </table>
+
+    <br><hr size="2" color="#334155" width="100%">
+
+    <!-- Footer -->
+    <footer>
+        <table width="100%" cellpadding="10" cellspacing="0" border="0" bgcolor="#1e293b">
+            <tr>
+                <td align="left">
+                    <small>© 2026 DataPulse Analytics Platform. All rights reserved.</small>
+                </td>
+                <td align="right">
+                    <small>
+                        <a href="#privacy"><font color="#38bdf8">Privacy Policy</font></a> | 
+                        <a href="#terms"><font color="#38bdf8">Terms of Service</font></a> | 
+                        <a href="#support"><font color="#38bdf8">System Status: <font color="#4ade80">Operational</font></font></a>
+                    </small>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+</body>
+</html>

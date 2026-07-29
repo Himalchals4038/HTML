@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Instant Resume Creator & Live Preview Builder">
+    <title>QuickResume - Online Resume Builder</title>
+</head>
+<body bgcolor="#f0f4f8" text="#1e293b" link="#2563eb" vlink="#1d4ed8" alink="#3b82f6">
+
+    <!-- Header Banner -->
+    <table width="100%" bgcolor="#0f172a" cellpadding="20" cellspacing="0">
+        <tr>
+            <td align="center">
+                <h1><font color="#ffffff" face="Segoe UI, Arial, sans-serif">📄 QuickResume Builder</font></h1>
+                <p><font color="#94a3b8" size="4">Create, Preview & Generate Professional Resumes with Pure HTML</font></p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Navigation Jump Links -->
+    <table width="85%" align="center" bgcolor="#ffffff" border="1" bordercolor="#cbd5e1" cellpadding="10" cellspacing="0">
+        <tr align="center">
+            <td><a href="#builder-form"><b>1. Fill Resume Form</b></a></td>
+            <td><a href="#sample-preview"><b>2. Live Resume Preview</b></a></td>
+            <td><a href="#templates"><b>3. Templates & Tips</b></a></td>
+        </tr>
+    </table>
+
+    <br><hr width="85%"><br>
+
+    <!-- Main Container Table -->
+    <table width="85%" align="center" border="0" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+
+                <!-- Form Section -->
+                <h2 id="builder-form"><font color="#0f172a" face="Segoe UI, Arial, sans-serif">📝 Resume Data Generator Form</font></h2>
+                <p>Enter your details below to generate a resume layout:</p>
+
+                <form action="#" method="post">
+                    
+                    <!-- Personal Info -->
+                    <fieldset>
+                        <legend><b>Contact & Personal Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="25%"><label for="full-name">Full Name *:</label></td>
+                                <td width="75%"><input type="text" id="full-name" name="fullName" placeholder="e.g. Jane Doe" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="job-title">Target Job Title *:</label></td>
+                                <td><input type="text" id="job-title" name="jobTitle" placeholder="e.g. Senior Software Engineer" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="email">Email Address *:</label></td>
+                                <td><input type="email" id="email" name="email" placeholder="jane.doe@example.com" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="phone">Phone Number *:</label></td>
+                                <td><input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567" required size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="linkedin">LinkedIn / Portfolio URL:</label></td>
+                                <td><input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/janedoe" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="location">City, State / Country:</label></td>
+                                <td><input type="text" id="location" name="location" placeholder="New York, NY, USA" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="summary">Professional Summary:</label></td>
+                                <td><textarea id="summary" name="summary" rows="4" cols="42" placeholder="Write a concise 3-4 sentence overview of your career background, key achievements, and skills..."></textarea></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Work Experience -->
+                    <fieldset>
+                        <legend><b>Work Experience</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="25%"><label for="company">Company Name:</label></td>
+                                <td width="75%"><input type="text" id="company" name="company" placeholder="Acme Corporation" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="exp-title">Role Title:</label></td>
+                                <td><input type="text" id="exp-title" name="expTitle" placeholder="Software Engineer" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="start-date">Start & End Date:</label></td>
+                                <td>
+                                    <input type="text" id="start-date" name="dates" placeholder="Jan 2021 - Present" size="40">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="responsibilities">Key Achievements / Duties:</label></td>
+                                <td><textarea id="responsibilities" name="responsibilities" rows="4" cols="42" placeholder="- Led a team of 5 developers to rebuild main web app&#10;- Increased site performance by 35%&#10;- Integrated payment APIs"></textarea></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Education & Skills -->
+                    <fieldset>
+                        <legend><b>Education & Key Skills</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="25%"><label for="degree">Degree / Qualification:</label></td>
+                                <td width="75%"><input type="text" id="degree" name="degree" placeholder="B.S. in Computer Science" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="university">University / College:</label></td>
+                                <td><input type="text" id="university" name="university" placeholder="State University" size="40"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="grad-year">Graduation Year:</label></td>
+                                <td><input type="number" id="grad-year" name="gradYear" min="1970" max="2030" value="2022"></td>
+                            </tr>
+                            <tr>
+                                <td valign="top">Core Skills:</td>
+                                <td>
+                                    <input type="checkbox" id="sk1" name="skills" value="HTML/CSS" checked>
+                                    <label for="sk1">HTML5 & CSS3</label>&nbsp;&nbsp;
+                                    <input type="checkbox" id="sk2" name="skills" value="JS">
+                                    <label for="sk2">JavaScript / TypeScript</label><br>
+                                    <input type="checkbox" id="sk3" name="skills" value="Python">
+                                    <label for="sk3">Python & Backend API</label>&nbsp;&nbsp;
+                                    <input type="checkbox" id="sk4" name="skills" value="ProjectMgmt">
+                                    <label for="sk4">Project Management</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><label for="custom-skills">Additional Skills (comma separated):</label></td>
+                                <td><input type="text" id="custom-skills" name="customSkills" placeholder="Git, Agile, SQL, Figma" size="40"></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Action Buttons -->
+                    <table width="100%" cellpadding="6" cellspacing="0">
+                        <tr>
+                            <td align="center">
+                                <input type="submit" value="📄 Generate Resume Draft" style="padding: 10px 24px; font-size: 16px;">
+                                &nbsp;&nbsp;
+                                <input type="reset" value="🔄 Clear Form" style="padding: 10px 20px; font-size: 16px;">
+                            </td>
+                        </tr>
+                    </table>
+
+                </form>
+
+                <br><hr><br>
+
+                <!-- Resume Output Preview -->
+                <h2 id="sample-preview"><font color="#0f172a" face="Segoe UI, Arial, sans-serif">👁 Live Resume Output Preview</font></h2>
+                <p>Below is a demonstration preview of how your HTML resume will look when rendered:</p>
+
+                <!-- Paper Layout Box -->
+                <table width="100%" bgcolor="#ffffff" border="2" bordercolor="#cbd5e1" cellpadding="25" cellspacing="0">
+                    <tr>
+                        <td>
+                            <!-- Resume Header -->
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td>
+                                        <h2><font color="#0f172a" face="Segoe UI, Arial, sans-serif">JANE DOE</font></h2>
+                                        <p><font color="#2563eb" size="4"><b>Senior Full-Stack Web Developer</b></font></p>
+                                    </td>
+                                    <td align="right" valign="top">
+                                        <font size="2">
+                                            <b>Email:</b> jane.doe@example.com<br>
+                                            <b>Phone:</b> +1 (555) 123-4567<br>
+                                            <b>Location:</b> New York, NY<br>
+                                            <b>Portfolio:</b> <a href="#">linkedin.com/in/janedoe</a>
+                                        </font>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <hr>
+
+                            <!-- Profile Summary -->
+                            <h3><font color="#1e293b" face="Segoe UI, Arial, sans-serif">PROFILES & SUMMARY</font></h3>
+                            <p>Versatile Full-Stack Developer with 6+ years of experience building modern web applications, scalable backend systems, and responsive user interfaces. Proven track record of optimizing application performance and leading cross-functional engineering teams.</p>
+
+                            <br>
+
+                            <!-- Work History Table -->
+                            <h3><font color="#1e293b" face="Segoe UI, Arial, sans-serif">WORK EXPERIENCE</font></h3>
+                            
+                            <table width="100%" border="0" cellpadding="4" cellspacing="0">
+                                <tr>
+                                    <td><b>Lead Web Developer</b> &bull; <i>Tech Innovations Inc.</i></td>
+                                    <td align="right"><i>2023 - Present</i></td>
+                                </tr>
+                            </table>
+                            <ul>
+                                <li>Architected modular web applications serving over 100,000 active monthly users.</li>
+                                <li>Reduced page load times by 40% through code optimization and image compression.</li>
+                                <li>Mentored 4 junior developers and conducted code reviews.</li>
+                            </ul>
+
+                            <table width="100%" border="0" cellpadding="4" cellspacing="0">
+                                <tr>
+                                    <td><b>Frontend Developer</b> &bull; <i>Digital Solutions LLC</i></td>
+                                    <td align="right"><i>2020 - 2023</i></td>
+                                </tr>
+                            </table>
+                            <ul>
+                                <li>Developed responsive UI components using semantic HTML, CSS, and JavaScript.</li>
+                                <li>Collaborated with UX designers to translate wireframes into interactive features.</li>
+                            </ul>
+
+                            <br>
+
+                            <!-- Education & Skills Table -->
+                            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td width="50%" valign="top">
+                                        <h3><font color="#1e293b" face="Segoe UI, Arial, sans-serif">EDUCATION</font></h3>
+                                        <p>
+                                            <b>B.S. in Computer Science</b><br>
+                                            State University of New York<br>
+                                            <i>Graduated: May 2020 | Honors: Cum Laude</i>
+                                        </p>
+                                    </td>
+                                    <td width="50%" valign="top">
+                                        <h3><font color="#1e293b" face="Segoe UI, Arial, sans-serif">SKILLS & COMPETENCIES</font></h3>
+                                        <ul>
+                                            <li>HTML5, CSS3, JavaScript, TypeScript</li>
+                                            <li>Python, Node.js, RESTful APIs</li>
+                                            <li>Git, Docker, CI/CD, Agile/Scrum</li>
+                                            <li>Database: PostgreSQL, MongoDB</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+                </table>
+
+                <br><hr><br>
+
+                <!-- Templates & Tips -->
+                <h3 id="templates"><font color="#0f172a" face="Segoe UI, Arial, sans-serif">💡 Resume Writing Best Practices</font></h3>
+                <ul>
+                    <li><b>Keep it concise:</b> Aim for a single page if you have under 5 years of experience.</li>
+                    <li><b>Use action verbs:</b> Start bullet points with words like <i>Architected, Developed, Spearheaded, Reduced</i>.</li>
+                    <li><b>Quantify achievements:</b> Include numbers and metrics (e.g., <i>"Increased conversion rate by 20%"</i>).</li>
+                </ul>
+
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <!-- Footer -->
+    <table width="100%" bgcolor="#0f172a" cellpadding="15" cellspacing="0">
+        <tr>
+            <td align="center">
+                <font color="#ffffff" size="2">&copy; 2026 QuickResume Builder - Pure HTML Resume Project.</font>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

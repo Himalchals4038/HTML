@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student & Member Registration Portal">
+    <title>TechAcademy 2026 - Registration Portal</title>
+</head>
+<body bgcolor="#f4f6f9" text="#333333" link="#1e88e5" vlink="#1565c0" alink="#0d47a1">
+
+    <!-- Header Banner -->
+    <table width="100%" bgcolor="#1e293b" cellpadding="20" cellspacing="0">
+        <tr>
+            <td align="center">
+                <h1><font color="#ffffff" face="Segoe UI, Arial, sans-serif">🎓 TechAcademy 2026</font></h1>
+                <p><font color="#94a3b8" size="4">Official Student & Course Registration Portal</font></p>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Main Container -->
+    <table width="75%" align="center" border="0" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+                <!-- Jump Navigation -->
+                <table width="100%" bgcolor="#ffffff" border="1" bordercolor="#cbd5e1" cellpadding="10" cellspacing="0">
+                    <tr align="center">
+                        <td><a href="#instructions"><b>Guidelines</b></a></td>
+                        <td><a href="#reg-form"><b>Registration Form</b></a></td>
+                        <td><a href="#courses"><b>Available Courses</b></a></td>
+                        <td><a href="#help"><b>Help & FAQ</b></a></td>
+                    </tr>
+                </table>
+
+                <br><hr><br>
+
+                <!-- Guidelines Section -->
+                <h2 id="instructions"><font color="#1e293b" face="Segoe UI, Arial, sans-serif">📌 Registration Instructions</font></h2>
+                <ol>
+                    <li>Please fill out all mandatory fields marked with an asterisk (<b>*</b>).</li>
+                    <li>Ensure your email address and phone number are active for verification.</li>
+                    <li>Select at least one primary course of interest.</li>
+                    <li>Upload a valid passport-size photo or identity proof if requested.</li>
+                </ol>
+
+                <br><hr><br>
+
+                <!-- Registration Form Section -->
+                <h2 id="reg-form"><font color="#1e293b" face="Segoe UI, Arial, sans-serif">📝 Student Registration Form</font></h2>
+
+                <form action="#" method="post" enctype="multipart/form-data">
+                    
+                    <!-- Account Credentials -->
+                    <fieldset>
+                        <legend><b>1. Account Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="30%"><label for="username">Username *:</label></td>
+                                <td width="70%"><input type="text" id="username" name="username" placeholder="Choose a unique username" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="password">Password *:</label></td>
+                                <td><input type="password" id="password" name="password" placeholder="Minimum 8 characters" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="confirm-password">Confirm Password *:</label></td>
+                                <td><input type="password" id="confirm-password" name="confirmPassword" placeholder="Re-enter your password" required size="35"></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Personal Information -->
+                    <fieldset>
+                        <legend><b>2. Personal Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="30%"><label for="first-name">First Name *:</label></td>
+                                <td width="70%"><input type="text" id="first-name" name="firstName" placeholder="e.g. Alex" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="last-name">Last Name *:</label></td>
+                                <td><input type="text" id="last-name" name="lastName" placeholder="e.g. Smith" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="dob">Date of Birth *:</label></td>
+                                <td><input type="date" id="dob" name="dob" required></td>
+                            </tr>
+                            <tr>
+                                <td>Gender *:</td>
+                                <td>
+                                    <input type="radio" id="male" name="gender" value="male" required>
+                                    <label for="male">Male</label>&nbsp;&nbsp;
+                                    <input type="radio" id="female" name="gender" value="female">
+                                    <label for="female">Female</label>&nbsp;&nbsp;
+                                    <input type="radio" id="other" name="gender" value="other">
+                                    <label for="other">Other</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><label for="photo">Upload ID / Photo:</label></td>
+                                <td><input type="file" id="photo" name="photo" accept="image/*,.pdf"></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Contact & Location -->
+                    <fieldset>
+                        <legend><b>3. Contact Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="30%"><label for="email">Email Address *:</label></td>
+                                <td width="70%"><input type="email" id="email" name="email" placeholder="alex.smith@example.com" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="phone">Phone Number *:</label></td>
+                                <td><input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required size="35"></td>
+                            </tr>
+                            <tr>
+                                <td><label for="country">Country *:</label></td>
+                                <td>
+                                    <select id="country" name="country" required>
+                                        <option value="">-- Select Country --</option>
+                                        <option value="us">United States</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="ca">Canada</option>
+                                        <option value="in">India</option>
+                                        <option value="au">Australia</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign="top"><label for="address">Postal Address:</label></td>
+                                <td><textarea id="address" name="address" rows="3" cols="37" placeholder="Enter your complete home address"></textarea></td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Course & Preferences -->
+                    <fieldset id="courses">
+                        <legend><b>4. Course Selection & Academic Details</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td width="30%"><label for="education">Highest Qualification:</label></td>
+                                <td width="70%">
+                                    <select id="education" name="education">
+                                        <option value="highschool">High School Diploma</option>
+                                        <option value="bachelor" selected>Bachelor's Degree</option>
+                                        <option value="master">Master's Degree</option>
+                                        <option value="doctorate">Doctorate (Ph.D.)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td valign="top">Primary Domain *:</td>
+                                <td>
+                                    <input type="checkbox" id="c1" name="courses" value="webdev">
+                                    <label for="c1">Full Stack Web Development</label><br>
+                                    <input type="checkbox" id="c2" name="courses" value="datascience">
+                                    <label for="c2">Data Science & AI</label><br>
+                                    <input type="checkbox" id="c3" name="courses" value="cybersecurity">
+                                    <label for="c3">Cybersecurity Fundamentals</label><br>
+                                    <input type="checkbox" id="c4" name="courses" value="cloud">
+                                    <label for="c4">Cloud Computing & DevOps</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Study Mode:</td>
+                                <td>
+                                    <input type="radio" id="online" name="studyMode" value="online" checked>
+                                    <label for="online">Online Self-Paced</label>&nbsp;&nbsp;
+                                    <input type="radio" id="bootcamp" name="studyMode" value="bootcamp">
+                                    <label for="bootcamp">Live Instructor Bootcamp</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Terms & Agreement -->
+                    <fieldset>
+                        <legend><b>5. Confirmation</b></legend>
+                        <table width="100%" cellpadding="6" cellspacing="0">
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <label for="terms">I declare that the information provided above is true and correct.</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" id="newsletter" name="newsletter" checked>
+                                    <label for="newsletter">Subscribe to monthly academy newsletter and event updates.</label>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset>
+
+                    <br>
+
+                    <!-- Action Buttons -->
+                    <table width="100%" cellpadding="6" cellspacing="0">
+                        <tr>
+                            <td align="center">
+                                <input type="submit" value="✅ Complete Registration" style="padding: 10px 24px; font-size: 16px;">
+                                &nbsp;&nbsp;
+                                <input type="reset" value="🧹 Clear All Fields" style="padding: 10px 20px; font-size: 16px;">
+                            </td>
+                        </tr>
+                    </table>
+
+                </form>
+
+                <br><hr><br>
+
+                <!-- Help & FAQ Section -->
+                <h2 id="help"><font color="#1e293b" face="Segoe UI, Arial, sans-serif">❓ Frequently Asked Questions</font></h2>
+                <details>
+                    <summary><b>Is there a registration fee?</b></summary>
+                    <p>Registration on the portal is completely free. Course enrollment fees depend on the chosen domain.</p>
+                </details>
+                <details>
+                    <summary><b>Can I change my course selection later?</b></summary>
+                    <p>Yes, you can modify your enrolled courses from your student dashboard after log in.</p>
+                </details>
+                <details>
+                    <summary><b>Who do I contact if I run into technical issues?</b></summary>
+                    <p>Email our support desk at <code>admissions@techacademy.edu</code> or call 1-800-TECH-EDU.</p>
+                </details>
+
+            </td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <!-- Footer -->
+    <table width="100%" bgcolor="#1e293b" cellpadding="15" cellspacing="0">
+        <tr>
+            <td align="center">
+                <font color="#ffffff" size="2">&copy; 2026 TechAcademy Portal - Pure HTML Registration Project.</font>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
